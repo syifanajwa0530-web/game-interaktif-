@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edf8">
+  <title>Confidence Escape Room — PijarDiri</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="#" class="brand" id="homeBtn" aria-label="Kembali ke halaman awal">
+        <span class="brand-mark">✦</span><span>PijarDiri</span>
+      </a>
+      <span class="top-note">Ruang kecil untuk bertumbuh besar</span>
+    </header>
+
+    <section id="welcome" class="screen welcome-screen">
+      <div class="welcome-copy">
+        <p class="eyebrow">MINI GAME INTERAKTIF</p>
+        <h1>Confidence<br><span>Escape Room</span></h1>
+        <p class="intro">Jelajahi tiga ruangan, temukan petunjuk, dan buka pintu menuju versi dirimu yang semakin percaya diri.</p>
+        <div class="welcome-tags"><span>🌱 Kenali diri</span><span>🌈 Berani mencoba</span><span>💜 Hargai proses</span></div>
+        <button id="startBtn" class="primary-btn start-btn">Mulai petualangan <span>→</span></button>
+        <p class="small-note">Tidak ada jawaban yang membuatmu gagal. Ini ruang untuk belajar.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="sun"></div><div class="rainbow">🌈</div>
+        <div class="floating-card card-one">⭐<small>Potensi</small></div>
+        <div class="floating-card card-two">💜<small>Berharga</small></div>
+        <div class="big-door"><div class="door-knob"></div><span>✦</span></div>
+        <div class="plant-art">🪴</div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div><p class="eyebrow" id="levelKicker">LEVEL 1 DARI 3</p><h1 id="levelTitle">Ruang Potensi Diri</h1><p id="levelDescription"></p></div>
+        <button id="howBtn" class="secondary-btn how-btn">ⓘ Cara bermain</button>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div class="progress-caption"><span>Perjalananmu</span><span id="progressText">1 / 3</span></div>
+      <div class="game-layout">
+        <section class="room-panel">
+          <div class="room-label"><span>✦</span> RUANG EKSPLORASI</div>
+          <div id="room" class="room">
+            <div class="room-window"><span>☀</span><i></i></div>
+            <div class="wall-shelf"><span>📚</span><span>🌱</span></div>
+            <div id="roomArt" class="room-art"></div>
+          </div>
+          <p class="room-tip">✨ Klik benda di ruangan untuk memeriksa dan menemukan petunjuk.</p>
+        </section>
+        <aside class="mission-panel">
+          <div class="mission-icon">🎯</div><p class="eyebrow">MISI SAAT INI</p>
+          <h2 id="missionTitle">Kenali kelebihanmu</h2><p id="missionText"></p>
+          <div class="clue-card"><div><span class="clue-symbol">🔎</span><strong>Petunjuk ditemukan</strong></div><b id="clueCount">0 / 2</b></div>
+          <div class="inventory-box"><h3>🎒 Tas petunjuk</h3><div id="inventory"><span class="inventory-empty">Belum ada benda.</span></div></div>
+          <div class="hint-box"><div class="hint-heading">💡 Butuh petunjuk?</div><p id="hintText">Coba klik benda-benda yang ada di ruangan.</p><button id="hintBtn" class="text-btn">Tampilkan petunjuk</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ending" class="screen ending-screen hidden">
+      <div class="ending-sparkle">✨</div><p class="eyebrow">PETUALANGAN SELESAI</p>
+      <h1>Kamu sudah melangkah<br><span>dengan berani!</span></h1>
+      <p class="ending-intro">Percaya diri bukan berarti harus selalu yakin. Percaya diri tumbuh saat kamu mengenali diri, berani mencoba, dan menerima prosesmu.</p>
+      <div class="reflection-card"><h2>💜 Bawa pesan ini bersamamu</h2><p>Aku punya kelebihan. Aku boleh merasa gugup. Aku tetap berharga meski masih belajar.</p></div>
+      <label for="reflection">Satu hal baik tentang diriku yang ingin kuingat:</label>
+      <textarea id="reflection" rows="3" placeholder="Tulis refleksimu di sini..."></textarea>
+      <button id="restartBtn" class="primary-btn">Main lagi ↻</button>
+    </section>
+    <footer>PIJARDIRI <span>•</span> Bertumbuh dengan caramu sendiri</footer>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal-card">
+      <button id="modalClose" class="modal-close" aria-label="Tutup">×</button>
+      <div id="modalIcon" class="modal-icon">✨</div>
+      <p id="modalEyebrow" class="eyebrow">CONFIDENCE MISSION</p>
+      <h2 id="modalTitle">Judul</h2>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
